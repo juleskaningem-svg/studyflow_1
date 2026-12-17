@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen2.5-coder:7b",
+  "small_model": "ollama/qwen2.5-coder:7b",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:7b": { "name": "qwen2.5-coder:7b (local)" }
+      }
+    }
+  },
+  "instructions": [
+    "docs/development-standards.md",
+    ".continue/rules/python-style.md"
+  ],
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "pytest*": "allow",
+      "ruff*": "allow",
+      "npm test*": "allow",
+      "rm -rf*": "deny"
+    },
+    "external_directory": "deny",
+    "webfetch": "allow"
+  },
+  "formatter": true,
+  "lsp": true,
+  "agent": {
+    "plan": { "temperature": 0.1 },
+    "build": { "temperature": 0.2 }
+  },
+  "command": {
+    "test": {
+      "description": "Прогнать тесты и разобрать падения",
+      "template": "Запусти !`pytest -q`. Разбери каждый упавший тест."
+    }
+  }
+}

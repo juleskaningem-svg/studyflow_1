@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Секреты
+.env
+.env.local
+
+# Редактор
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+
+# OpenCode / Continue
+.opencode/sessions/
+.continue/index/
+
+# Вспомогательные скрипты
+make_*.py
+index.html
